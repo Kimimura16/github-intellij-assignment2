@@ -1,45 +1,35 @@
 package com.example.app;
 
-import java.util.Scanner;
+import com.example.app.Employee;
+import com.example.app.Student;
+import com.example.app.Human;
+import com.example.app.interfaces.IStudy;
+import com.example.app.interfaces.IWork;
 
 public class Main {
-
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
+        // разные типы ссылок (polymorphism)
+        Human human1 = new Student("Alex", 19, "AITU");
+        Student student = new Student("Maria", 20, "SDU");
 
-        Human human = new Human(40, "Alex", true);
-        human.introduce();
-        System.out.println("Role: " + human.getRole());
+        Human human2 = new Employee("John", 30, 1500);
+        Employee employee = new Employee("Kate", 28, 1800);
 
-        System.out.print("Enter employee name: ");
-        String empName = scanner.nextLine();
+        IStudy studyRef = new Student("Bob", 18, "KBTU");
+        IWork workRef = new Employee("Anna", 35, 2200);
 
-        System.out.print("Enter employee age: ");
-        int empAge = scanner.nextInt();
+        // вызов методов
+        human1.introduce();
+        System.out.println(human1.getRole());
 
-        System.out.print("Enter salary: ");
-        float salary = scanner.nextFloat();
-        scanner.nextLine(); // clear buffer
+        student.study();
+        student.showUniversity();
 
-        System.out.print("Enter company: ");
-        String company = scanner.nextLine();
-
-        Employee employee = new Employee(empAge, empName, true, company, salary);
-
-        employee.setSalary(employee.getSalary() + 500);
-        employee.introduce();
-        System.out.println("Role: " + employee.getRole());
-        System.out.println("Company: " + employee.getCompany());
+        employee.work();
         System.out.println("Salary: " + employee.getSalary());
-        System.out.println("Species: " + Employee.species);
 
-        Student student = new Student(19, "Maria", true, "MIT", 3.8f);
-        student.introduce();
-        System.out.println("Role: " + student.getRole());
-        System.out.println("University: " + student.getUniversity());
-        System.out.println("GPA: " + student.getGpa());
-
-        scanner.close();
+        studyRef.study();
+        workRef.work();
     }
 }

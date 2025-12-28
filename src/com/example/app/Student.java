@@ -1,36 +1,32 @@
 package com.example.app;
 
-public class Student extends Human {
+import com.example.app.interfaces.IStudy;
 
-    private String university;
-    private float gpa;
+public final class Student extends Human implements IStudy {
 
-    public Student(int age, String name, boolean isAlive,
-                   String university, float gpa) {
-        super(age, name, isAlive);
-        this.university = university;
-        this.gpa = gpa;
-    }
+    public final String university; // final field
 
-    public String getUniversity() {
-        return university;
-    }
-
-    public void setUniversity(String university) {
+    public Student(String name, int age, String university) {
+        super(name, age);
         this.university = university;
     }
 
-    public float getGpa() {
-        return gpa;
+    @Override
+    public void study() {
+        System.out.println(name + " is studying at " + university);
     }
 
-    public void setGpa(float gpa) {
-        this.gpa = gpa;
+    @Override
+    public int getStudyHours() {
+        return 6;
     }
 
-    // Overridden method
     @Override
     public String getRole() {
         return "Student";
+    }
+
+    public final void showUniversity() { // final method
+        System.out.println("University: " + university);
     }
 }
