@@ -17,3 +17,4 @@ public abstract class Human {
         System.out.println("My name is " + name + ", I am " + age + " years old.");
     }
 }
+//idk y my repo in git not showing

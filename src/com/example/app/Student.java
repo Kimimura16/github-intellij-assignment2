@@ -30,3 +30,4 @@ public final class Student extends Human implements IStudy {
         System.out.println("University: " + university);
     }
 }
+//idk y my repo in git not showing
